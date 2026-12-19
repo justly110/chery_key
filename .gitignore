@@ -1,0 +1,39 @@
+# Local previews and temporary files
+.tmp/
+
+# Gradle / Android build outputs
+.gradle/
+**/.gradle/
+build/
+**/build/
+.kotlin/
+**/.kotlin/
+
+# Local configuration and secrets
+local.properties
+**/local.properties
+chery_key.json
+**/chery_key.json
+*.jks
+*.keystore
+*.p12
+*.pem
+*.mobileprovision
+.env
+.env.*
+!.env.example
+signing.properties
+**/signing.properties
+
+# Packaged artifacts
+*.apk
+*.aab
+*.dex
+*.class
+*.hprof
+
+# IDE / OS
+.idea/
+*.iml
+.DS_Store
+Thumbs.db

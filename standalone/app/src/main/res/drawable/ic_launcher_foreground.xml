@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+    <!-- 对称实心车身，无缝隙、无车窗；按自适应图标 72dp 可视区缩放 -->
+    <path
+        android:fillColor="#FF76447C"
+        android:pathData="M 256.00,366.85 C 231.60,366.85 207.20,366.85 170.60,366.85 C 140.10,366.85 127.90,357.70 127.90,339.40 C 127.90,321.10 140.10,308.90 164.50,299.75 C 188.90,290.60 213.30,269.25 256.00,269.25 C 298.70,269.25 323.10,290.60 347.50,299.75 C 371.90,308.90 384.10,321.10 384.10,339.40 C 384.10,357.70 371.90,366.85 341.40,366.85 L 256.00,366.85 Z" />
+    <!-- 轮胎：车身遮住大部分，只露出底部小半圆 -->
+    <path
+        android:fillColor="#FF76447C"
+        android:pathData="M 164.50,354.65 a 24.40,24.40 0 1,0 48.80,0 a 24.40,24.40 0 1,0 -48.80,0 Z" />
+    <path
+        android:fillColor="#FF76447C"
+        android:pathData="M 298.70,354.65 a 24.40,24.40 0 1,0 48.80,0 a 24.40,24.40 0 1,0 -48.80,0 Z" />
+    <!-- 蓝牙标 -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FF76447C"
+        android:strokeWidth="12.20"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M 182.67,142.00 L 182.67,223.33 M 182.67,142.00 L 204.56,162.33 L 182.67,182.67 M 182.67,223.33 L 204.56,203.00 L 182.67,182.67 M 163.90,162.33 L 182.67,182.67 M 163.90,203.00 L 182.67,182.67" />
+</vector>

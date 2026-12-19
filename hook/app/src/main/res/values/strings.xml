@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">奇瑞蓝牙钥匙提取</string>
+    <string name="module_description">Hook 奇瑞车控 App，导出蓝牙钥匙会话材料，仅用于自有车辆</string>
+</resources>

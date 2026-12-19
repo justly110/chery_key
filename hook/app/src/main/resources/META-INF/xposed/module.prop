@@ -1,0 +1,10 @@
+id=io.github.cheryclone.hook
+name=CheryKeyHook
+version=1.0.0
+versionCode=1
+author=chery-app
+description=Hook CheryControl app to export BLE key session material (own vehicle only)
+minApiVersion=102
+targetApiVersion=102
+staticScope=true
+autoHotReload=false

@@ -37,10 +37,6 @@ import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.FileOutputStream
 import java.io.InputStream
-import java.text.SimpleDateFormat
-import java.util.ArrayDeque
-import java.util.Date
-import java.util.Locale
 import java.util.concurrent.Executors
 
 /**
@@ -54,41 +50,46 @@ class MainActivity : Activity() {
         const val REQ_IMPORT = 1001
         const val REQ_PERMISSIONS = 1002
         const val REQ_ENABLE_BT = 1003
-        val BG_TOP = Color.parseColor("#E6EEFF")
-        val BG_MID = Color.parseColor("#F0EAFF")
-        val BG_BOT = Color.parseColor("#F7F2FF")
-        val CARD = Color.parseColor("#CCFFFFFF")
-        val CARD_PANEL = Color.parseColor("#99FFFFFF")
-        val CARD_BORDER = Color.parseColor("#99FFFFFF")
-        val PANEL_BORDER = Color.parseColor("#B3FFFFFF")
-        val TEXT = Color.parseColor("#1E2433")
-        val MUTED = Color.parseColor("#6B7385")
-        val ACCENT = Color.parseColor("#00A88F")
-        val ACCENT_SOFT = Color.parseColor("#1A00A88F")
-        val BLUE = Color.parseColor("#3B82F6")
-        val BLUE_SOFT = Color.parseColor("#1A3B82F6")
-        val PURPLE = Color.parseColor("#8B5CF6")
-        val PURPLE_SOFT = Color.parseColor("#1A8B5CF6")
-        val GREEN = Color.parseColor("#10B981")
-        val GREEN_SOFT = Color.parseColor("#1A10B981")
-        val AMBER = Color.parseColor("#D97706")
-        val AMBER_SOFT = Color.parseColor("#1AF59E0B")
-        val RED = Color.parseColor("#E5484D")
-        val RED_SOFT = Color.parseColor("#1AE5484D")
-        val GREY = Color.parseColor("#6B7280")
-        val GREY_SOFT = Color.parseColor("#1A6B7280")
-        val WARN_BG = Color.parseColor("#FFF4E5")
-        val WARN_TEXT = Color.parseColor("#9A5B00")
-        val WARN_BORDER = Color.parseColor("#FFE0B2")
-        val DANGER_BG = Color.parseColor("#FFE8EA")
-        val DANGER_TEXT = Color.parseColor("#C0392B")
-        val DANGER_BORDER = Color.parseColor("#FFD5D8")
-        val PRESS_RIPPLE = Color.parseColor("#1F1E2433")
     }
 
+    private val isDark: Boolean
+        get() = KeyColors.isDark(this)
+    private val BG_TOP get() = KeyColors.bgTop(this)
+    private val BG_MID get() = KeyColors.bgMid(this)
+    private val BG_BOT get() = KeyColors.bgBot(this)
+    private val CARD get() = KeyColors.card(this)
+    private val CARD_PANEL get() = KeyColors.cardPanel(this)
+    private val CARD_BORDER get() = KeyColors.cardBorder(this)
+    private val PANEL_BORDER get() = KeyColors.panelBorder(this)
+    private val TEXT get() = KeyColors.text(this)
+    private val MUTED get() = KeyColors.muted(this)
+    private val ACCENT get() = KeyColors.accent(this)
+    private val ACCENT_SOFT get() = KeyColors.accentSoft(this)
+    private val ACCENT_TEXT get() = KeyColors.accentText(this)
+    private val BLUE get() = KeyColors.blue(this)
+    private val BLUE_SOFT get() = KeyColors.blueSoft(this)
+    private val PURPLE get() = KeyColors.purple(this)
+    private val PURPLE_SOFT get() = KeyColors.purpleSoft(this)
+    private val GREEN get() = KeyColors.green(this)
+    private val GREEN_SOFT get() = KeyColors.greenSoft(this)
+    private val AMBER get() = KeyColors.amber(this)
+    private val AMBER_SOFT get() = KeyColors.amberSoft(this)
+    private val RED get() = KeyColors.red(this)
+    private val RED_SOFT get() = KeyColors.redSoft(this)
+    private val GREY get() = KeyColors.grey(this)
+    private val GREY_SOFT get() = KeyColors.greySoft(this)
+    private val WARN_BG get() = KeyColors.warnBg(this)
+    private val WARN_TEXT get() = KeyColors.warnText(this)
+    private val WARN_BORDER get() = KeyColors.warnBorder(this)
+    private val DANGER_BG get() = KeyColors.dangerBg(this)
+    private val DANGER_TEXT get() = KeyColors.dangerText(this)
+    private val DANGER_BORDER get() = KeyColors.dangerBorder(this)
+    private val PRESS_RIPPLE get() = KeyColors.pressRipple(this)
+    private val TILE_BG get() = KeyColors.tileBg(this)
+    private val TILE_BORDER get() = KeyColors.tileBorder(this)
+    private val INNER_CIRCLE get() = KeyColors.innerCircle(this)
+
     private val ioExecutor = Executors.newSingleThreadExecutor()
-    private val logLines = ArrayDeque<String>()
-    private val timeFormat = SimpleDateFormat("HH:mm:ss", Locale.US)
 
     private var client: CheryBleKeyClient? = null
     private var state = CheryBleKeyClient.State.IDLE
@@ -109,7 +110,7 @@ class MainActivity : Activity() {
     private var pairingCodeView: TextView? = null
     private var connectButton: TextView? = null
     private var controlHintView: TextView? = null
-    private var logView: TextView? = null
+    private var logButton: TextView? = null
     private val controlButtons = mutableListOf<View>()
     private val controlLabels = mutableListOf<TextView>()
 
@@ -131,7 +132,7 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(buildUi())
-        applyLightSystemBars()
+        applySystemBars()
         loadSavedSummary()
         val gate = AuthorizationGate { _, _ -> }
         client = CheryBleKeyClient(applicationContext, gate, object : CheryBleKeyClient.Listener {
@@ -235,7 +236,7 @@ class MainActivity : Activity() {
             setPadding(dp(10), 0, dp(8), 0)
         }
         importCard.addView(summaryView, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
-        val importButton = pillButton("导入", 12f, ACCENT, Color.WHITE, ACCENT, 32, 12)
+        val importButton = pillButton("导入", 12f, ACCENT, ACCENT_TEXT, ACCENT, 32, 12)
         importButton.setOnClickListener { pickKeyFile() }
         importCard.addView(importButton)
         clearButton = TextView(this).apply {
@@ -297,7 +298,7 @@ class MainActivity : Activity() {
         }
         statusColumn.addView(rssiView)
         connectionCard.addView(statusColumn, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
-        connectButton = pillButton("连接", 13f, ACCENT, Color.WHITE, ACCENT, 38, 16)
+        connectButton = pillButton("连接", 13f, ACCENT, ACCENT_TEXT, ACCENT, 38, 16)
         connectButton!!.setOnClickListener { onConnectClicked() }
         connectionCard.addView(connectButton)
         root.addView(connectionCard, matchWrap(top = dp(10)))
@@ -360,7 +361,7 @@ class MainActivity : Activity() {
             gravity = Gravity.CENTER_HORIZONTAL
         }
         primaryRow.addView(
-            primaryAction(R.drawable.ic_action_horn, "寻车", CheryBleKeyClient.ControlCommand.FIND_CAR, false, BLUE),
+            primaryAction(R.drawable.ic_action_lock, "上锁", CheryBleKeyClient.ControlCommand.LOCK, false, BLUE),
             LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
         )
         primaryRow.addView(
@@ -373,34 +374,24 @@ class MainActivity : Activity() {
         )
         controlCard.addView(primaryRow)
 
-        val lockTile = tileAction(R.drawable.ic_action_lock, "上锁", CheryBleKeyClient.ControlCommand.LOCK, BLUE, BLUE_SOFT)
-        val trunkTile = tileAction(R.drawable.ic_action_trunk, "开尾门", CheryBleKeyClient.ControlCommand.TRUNK_OPEN, PURPLE, PURPLE_SOFT)
-        controlCard.addView(twoColumnRow(lockTile, trunkTile, top = dp(12)))
         val ventTile = tileAction(R.drawable.ic_action_vent, "车窗通风", CheryBleKeyClient.ControlCommand.WINDOW_VENT, ACCENT, ACCENT_SOFT)
         val closeTile = tileAction(R.drawable.ic_action_window_close, "关车窗", CheryBleKeyClient.ControlCommand.WINDOW_CLOSE, BLUE, BLUE_SOFT)
-        controlCard.addView(twoColumnRow(ventTile, closeTile, top = dp(10)))
-        val stopTile = wideTileAction(R.drawable.ic_action_power, "熄火", CheryBleKeyClient.ControlCommand.ENGINE_STOP, RED, RED_SOFT)
-        controlCard.addView(stopTile, LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.MATCH_PARENT, dp(60)
-        ).apply { topMargin = dp(10) })
+        controlCard.addView(twoColumnRow(ventTile, closeTile, top = dp(12)))
+        val trunkTile = tileAction(R.drawable.ic_action_trunk, "开尾门", CheryBleKeyClient.ControlCommand.TRUNK_OPEN, PURPLE, PURPLE_SOFT)
+        val trunkCloseTile = tileAction(R.drawable.ic_action_trunk, "关尾门", CheryBleKeyClient.ControlCommand.TRUNK_CLOSE, PURPLE, PURPLE_SOFT)
+        controlCard.addView(twoColumnRow(trunkTile, trunkCloseTile, top = dp(10)))
+        val findTile = tileAction(R.drawable.ic_action_horn, "寻车", CheryBleKeyClient.ControlCommand.FIND_CAR, BLUE, BLUE_SOFT)
+        val stopTile = tileAction(R.drawable.ic_action_power, "熄火", CheryBleKeyClient.ControlCommand.ENGINE_STOP, RED, RED_SOFT)
+        controlCard.addView(twoColumnRow(findTile, stopTile, top = dp(10)))
         root.addView(controlCard, matchWrap(top = dp(8)))
 
-        root.addView(TextView(this).apply {
-            text = "连接记录"
-            textSize = 12f
-            setTextColor(MUTED)
-            setPadding(dp(2), dp(18), 0, dp(6))
-        })
-        logView = TextView(this).apply {
-            textSize = 10.5f
-            setTextColor(MUTED)
-            setTypeface(Typeface.MONOSPACE)
-            setLineSpacing(0f, 1.15f)
-            setTextIsSelectable(true)
-            setPadding(dp(12), dp(10), dp(12), dp(10))
-            background = rounded(Color.parseColor("#66FFFFFF"), 16, Color.parseColor("#66FFFFFF"))
+        logButton = pillButton("连接记录", 12f, CARD_PANEL, MUTED, CARD_BORDER, 32, 14).apply {
+            setOnClickListener { startActivity(Intent(this@MainActivity, LogActivity::class.java)) }
         }
-        root.addView(logView, matchWrap())
+        root.addView(logButton, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, dp(32)).apply {
+            topMargin = dp(12)
+            gravity = Gravity.CENTER_HORIZONTAL
+        })
 
         return scroll
     }
@@ -427,7 +418,7 @@ class MainActivity : Activity() {
                 isFocusable = true
             }
             val inner = FrameLayout(this).apply {
-                background = oval(Color.WHITE)
+                background = oval(INNER_CIRCLE)
                 elevation = dp(4).toFloat()
                 ovalOutline(this)
                 addView(ImageView(this@MainActivity).apply {
@@ -441,7 +432,7 @@ class MainActivity : Activity() {
             clickable = ring
         } else {
             val circle = FrameLayout(this).apply {
-                background = rippleOval(Color.WHITE, CARD_BORDER, 1)
+                background = rippleOval(INNER_CIRCLE, CARD_BORDER, 1)
                 elevation = dp(3).toFloat()
                 ovalOutline(this)
                 isClickable = true
@@ -482,7 +473,7 @@ class MainActivity : Activity() {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
             setPadding(dp(10), dp(12), dp(10), dp(12))
-            background = rippleRounded(Color.parseColor("#E6FFFFFF"), 22, Color.parseColor("#CCFFFFFF"))
+            background = rippleRounded(TILE_BG, 22, TILE_BORDER)
             elevation = dp(1).toFloat()
             roundOutline(this, 22)
             isClickable = true
@@ -513,7 +504,7 @@ class MainActivity : Activity() {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
             setPadding(dp(14), dp(10), dp(14), dp(10))
-            background = rippleRounded(Color.parseColor("#E6FFFFFF"), 20, Color.parseColor("#CCFFFFFF"))
+            background = rippleRounded(TILE_BG, 20, TILE_BORDER)
             elevation = dp(1).toFloat()
             roundOutline(this, 20)
             isClickable = true
@@ -625,20 +616,27 @@ class MainActivity : Activity() {
 
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
 
-    private fun applyLightSystemBars() {
+    private fun applySystemBars() {
         window.statusBarColor = BG_TOP
         window.navigationBarColor = BG_BOT
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             window.isNavigationBarContrastEnforced = false
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            val appearance = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or
-                WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
+            val appearance = if (isDark) 0 else
+                WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or
+                    WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
             window.insetsController?.setSystemBarsAppearance(appearance, appearance)
         } else {
             @Suppress("DEPRECATION")
-            window.decorView.systemUiVisibility = window.decorView.systemUiVisibility or
-                View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
+            val lightBars = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or
+                View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
+            @Suppress("DEPRECATION")
+            window.decorView.systemUiVisibility = if (isDark) {
+                window.decorView.systemUiVisibility and lightBars.inv()
+            } else {
+                window.decorView.systemUiVisibility or lightBars
+            }
         }
     }
 
@@ -695,7 +693,7 @@ class MainActivity : Activity() {
             text = if (active) "断开" else "连接"
             isEnabled = active || hasKeyFile
             alpha = if (isEnabled) 1f else 0.45f
-            setTextColor(if (active) DANGER_TEXT else Color.WHITE)
+            setTextColor(if (active) DANGER_TEXT else ACCENT_TEXT)
             background = if (active) {
                 rippleRounded(DANGER_BG, 19, DANGER_BORDER)
             } else {
@@ -712,7 +710,7 @@ class MainActivity : Activity() {
             label.alpha = if (sessionReady) 1f else 0.8f
         }
 
-        logView?.text = if (logLines.isEmpty()) "暂无连接记录" else logLines.joinToString("\n")
+        logButton?.text = if (KeyLog.count() > 0) "连接记录 · ${KeyLog.count()}" else "连接记录"
 
         if (connectionActive || pairingCode != null) {
             window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
@@ -726,9 +724,7 @@ class MainActivity : Activity() {
     }
 
     private fun appendLog(message: String) {
-        logLines.addLast("${timeFormat.format(Date())} $message")
-        while (logLines.size > 40) logLines.removeFirst()
-        logView?.text = logLines.joinToString("\n")
+        KeyLog.append(message)
     }
 
     private fun loadSavedSummary() {
@@ -965,7 +961,9 @@ class MainActivity : Activity() {
             }
         }
         if (command == CheryBleKeyClient.ControlCommand.ENGINE_START ||
-            command == CheryBleKeyClient.ControlCommand.TRUNK_OPEN
+            command == CheryBleKeyClient.ControlCommand.ENGINE_STOP ||
+            command == CheryBleKeyClient.ControlCommand.TRUNK_OPEN ||
+            command == CheryBleKeyClient.ControlCommand.TRUNK_CLOSE
         ) {
             AlertDialog.Builder(this)
                 .setTitle("确认${command.title}？")

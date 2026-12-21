@@ -39,11 +39,12 @@ class CheryBleKeyClient(
         UNLOCK("解锁", "0103010101"),
         LOCK("上锁", "0103010100"),
         TRUNK_OPEN("开尾门", "0803010101"),
+        TRUNK_CLOSE("关尾门", "0803010100"),
         FIND_CAR("寻车", "0203010101"),
         ENGINE_START("启动 15分", "060601010103010F"),
         ENGINE_STOP("熄火", "0606010100030105"),
-        WINDOW_VENT("车窗通风", "0406010101030101"),
-        WINDOW_CLOSE("关车窗", "0406010100030100")
+        WINDOW_VENT("车窗通风", "0506010101030101"),
+        WINDOW_CLOSE("关车窗", "0506010100030100")
     }
 
     enum class State {
